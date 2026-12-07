@@ -1,77 +1,73 @@
-// =========================================================
-// HOW ABOUT TENNIS – JavaScript
-// 1. Farbmodus (hell / dunkel)
-// 2. Mobile-Menü
+// =============================
+// 1. Farbmodus (Hell/dunkel)
+// 2. Mobile Menu
 // 3. Infoboxen auf der Startseite
-// 3. Nummern auf dem Schläger, scroll to Infobox and open
-// =========================================================
+// 4. Nummern auf dem Schläger
+// =============================
 
-// ---------- 1. Farbmodus ----------
-
-// Beim Laden: Wurde der Dark Mode gespeichert? Dann einschalten.
+// 1. Farbmodus
+// Beim laden, wurde der darkmodus gespeichert? dann einschalten
 if (localStorage.getItem("theme") === "dark") {
-  document.body.classList.add("dark");
+    document.body.classList.add("dark");
 }
 
-// Wechselt zwischen hell und dunkel und merkt sich die Wahl
+// wechselt zwischen hell und dunkel und merkt sich die wahl
 function toggleTheme() {
-  document.body.classList.toggle("dark");
+    document.body.classList.toggle("dark");
 
-  if (document.body.classList.contains("dark")) {
-    localStorage.setItem("theme", "dark");
-  } else {
-    localStorage.setItem("theme", "light");
-  }
+    if (document.body.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
+    }
 }
 
-// Alle Farbmodus-Buttons (Desktop, Mobile-Icon, Mobile-Menü)
+// alle farbmodus buttons (desktop, mobile-icon, mobile-menu)
 const themeButtons = document.querySelectorAll(".theme-button");
 
 themeButtons.forEach(function (button) {
-  button.addEventListener("click", toggleTheme);
+    button.addEventListener("click", toggleTheme);
 });
 
-
-// ---------- 2. Mobile-Menü ----------
+// 2. Mobile Menü
 
 const header = document.querySelector(".header");
 const menuButton = document.querySelector(".menu-button");
 
 menuButton.addEventListener("click", function () {
-  header.classList.toggle("open");
+    header.classList.toggle("open");
 });
 
-
-// ---------- 3. Infoboxen ----------
-// Klick auf eine Infobox öffnet sie, nochmals klicken schliesst sie.
-
+// 3. Infoboxen
+// klick auf die infobox öffnet sie, nochmals klicken schliesst sie
 const infoboxes = document.querySelectorAll(".infobox");
-
 infoboxes.forEach(function (infobox) {
-  infobox.addEventListener("click", function () {
-    infobox.classList.toggle("open");
-  });
+    infobox.addEventListener("click", function () {
+        infobox.classList.toggle("open");
+    });
 });
 
+// 4. Nummern auf dem Schläger
+// Klick auf eine Nummer und es öffnet die passende infobox und scrollt hin
 
-// Alle Nummern auf dem Schläger
 const numbers = document.querySelectorAll(".number");
 
-numbers.forEach(function (number) {
-  number.addEventListener("click", function (event) {
-    // Den normalen Sprung des Links verhindern
-    event.preventDefault();
+numbers.forEach(function (number){
+    number.addEventListener("click", function (event) {
+        //den normalen sprung des links verhindern
+        event.preventDefault();
 
-    // Die passende Infobox suchen (z. B. href="#frame" → id="frame")
-    const box = document.querySelector(number.getAttribute("href"));
+        // die passende infobox suchen (z.B. href=#frame -> id=frame)
+        const box = document.querySelector (number.getAttribute("href"));
 
-    // Infobox öffnen
-    box.classList.add("open");
+        // die infobox öffnen
+        box.classList.add("open");
 
-    // Warten, bis die Box fertig aufgegangen ist (0.3 s wie im CSS),
-    // dann weich in die Mitte des Bildschirms scrollen
-    setTimeout(function () {
-      box.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 300);
-  });
-});
+        //warten bis die box aufgegangen ist 0.3s
+        //dann weich in die mitte des bildschirms scrollen
+        setTimeout(function () {
+            box.scrollIntoView({ behavior: "smooth", block: "center"});
+            }, 300);
+        });
+    });
+

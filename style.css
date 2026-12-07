@@ -1,1373 +1,791 @@
-/* =========================================================
-   HOW ABOUT TENNIS – IM1
+/* =============
+01 SCHRIFTEN
+   ============= */
 
-   Mobile first: Zuerst kommen die Regeln für das Handy
-   (Figma-Frame 402 px). Ganz unten stehen in einer Media Query
-   die Änderungen für den Desktop ab 1440 px (Figma-Frame 1512 px).
-
-   01 Schriften
-   02 Farben (hell und dunkel)
-   03 Grundlagen
-   04 Header
-   05 Buttons
-   06 Home
-   07 About Me
-   08 Contact
-   09 Impressum
-   10 Footer
-   11 Desktop
-   ========================================================= */
-
-
-/* =========================================================
-   01 SCHRIFTEN
-   ========================================================= */
 @font-face {
-  font-family: "Futura Condensed";
-  src: local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold");
+    font-family: "Futura Condensed";
+    src: local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold");
 }
 
 @font-face {
-  font-family: "Futura Bold";
-  src: local("Futura-Bold"), local("Futura Bold");
+    font-family: "Futura Bold";
+    src: local("Futura-Bold"), local("Futura Bold");
 }
 
 @font-face {
-  font-family: "Futura Italic";
-  src: local("Futura-MediumItalic"), local("Futura Medium Italic");
+    font-family: "Futura Italic";
+    src: local("Futura-MediumItalic"), local("Futura Medium Italic");
 }
 
+/* =============
+02 FARBEN
+   ============= */
 
-/* =========================================================
-   02 FARBEN
-   ========================================================= */
 body {
-  --bg-1: #b0c0ac;
-  --bg-2: #344939;
-  --primary: #fe4edf;
-  --text-1: #ffffff;
-  --text-2: #cfcfcf;
-  --text-3: #000000;
-  --accent-1: #ff03a7;
-  --accent-2: #d6ff00;
-  --field: #ffffff;
-  --highlight: #d6ff00;
+    --bg-1: #b0c0ac;
+    --bg-2: #344939;
+    --primary: #fe4edf;
+    --text-1: #ffffff;
+    --text-2: #cfcfcf;
+    --text-3: #000000;
+    --accent-1: #ff03a7;
+    --accent-2: #d6ff00;
+    --field: #ffffff;
+    --highlight: #d6ff00;
 }
 
 body.dark {
-  --bg-1: #344939;
-  --bg-2: #b0c0ac;
-  --primary: #ffa0ef;
-  --text-1: #000000;
-  --text-2: #000000;
-  --text-3: #ffffff;
-  --field: #cfcfcf;
-  --highlight: #ff03a7;
+    --bg-1: #344939;
+    --bg-2: #b0c0ac;
+    --primary: #ffa0ef;
+    --text-1: #000000;
+    --text-2: #000000;
+    --text-3: #ffffff;
+    --field: #cfcfcf;
+    --highlight: #ff03a7;
 }
 
-
-/* =========================================================
-   03 GRUNDLAGEN
-   ========================================================= */
-* {
-  box-sizing: border-box;
+/* =============
+03 GRUNDLAGEN
+   ============= */
+*{
+    box-sizing: border-box;
 }
 
 body {
-  max-width: 600px;
-  margin: 0 auto;
-  padding-bottom: 12px;
-  background-color: var(--bg-1);
-  color: var(--text-3);
-  font-family: "Montserrat", Arial, sans-serif;
-  font-size: 14px;
-  line-height: 15px;
-  transition: background-color 0.3s ease-out, color 0.3s ease-out;
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    padding-bottom: 12px;
+    background-color: var(--bg-1);
+    color: var(--text-3) ;
+    font-family: "Montserrat", Arial, sans-serif ;
+    font-size: 14px ;
+    line-height: 15px ;
+    transition: background-color 0.3s ease-out, color 0.3s ease-out;
 }
 
+/* standart mässig hat es immer ein margin*/
 h1, h2, h3, p, ul {
-  margin: 0;
+    margin: 0 ;
 }
 
+/* block, damit die lückeverschwindet (buchstabe) / automatische anpassung an bildschirmgrösse*/
 img {
-  display: block;
-  max-width: 100%;
-  height: auto;
+    display: block;
+    max-width: 100%;
+    height: auto;
 }
 
+/* link ist blau*/
 a {
-  color: inherit;
+    color: inherit;
 }
 
+/* header ist absolute und nicht im seiten fluss*/
 main {
-  padding: 15px 20px 83px;
+    padding: 87px 20px 83px;
 }
 
 h1 {
-  margin-bottom: 3px;
-  font-family: "Futura Condensed", "Anton", sans-serif;
-  font-size: 50px;
-  font-weight: normal;
-  line-height: 45px;
+    margin-bottom: 3px;
+    font-family: "Futura Condensed", "Anton", sans-serif;
+    font-size: 50px;
+    font-weight: normal;
+    line-height: 45px;
 }
 
 h2 {
-  font-family: "Futura Condensed", "Anton", sans-serif;
-  font-size: 35px;
-  font-weight: normal;
-  line-height: 35px;
+    font-family: "Futura Condensed", "Anton", sans-serif;
+    font-size: 35px;
+    font-weight: normal;
+    line-height: 35px;
 }
 
 .subtitle {
-  font-family: "Futura Italic", "Jost", sans-serif;
-  font-size: 18px;
-  font-style: italic;
-  font-weight: 500;
-  line-height: 27px;
+    font-family: "Futura Italic", "Jost", sans-serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 27px;
 }
 
 .photo {
-  width: 100%;
-  border-radius: 20px;
+    width: 100%;
+    border-radius: 20px;
 }
 
-/* =========================================================
-   04 HEADER
-   Mobile: Logo, Farbmodus-Icon und Burger-Menü.
-   Ein Klick auf das Burger-Menü gibt dem Header die Klasse
-   «open» (JavaScript), dann wird das Menü sichtbar.
-   ========================================================= */
-.header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  min-height: 52px;
-  margin: 20px 16px 0;
-  padding: 0 22px 0 20px;
-  border-radius: 50px;
-  background-color: var(--bg-2);
-  color: var(--text-1);
-  transition: background-color 0.3s ease-out, color 0.3s ease-out;
+/* =============
+04 HEADER
+   ============= */
+/* left und right spannen ihn über die ganze breite, z index weil er über allem liegen soll, wrap umbrechen*/
+.header{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 52px;
+    margin: 20px 16px 0;
+    padding: 0 22px 0 20px;
+    border-radius: 50px;
+    background-color: var(--bg-2);
+    color: var(--text-1);
+    transition: background-color 0.3s ease-out, color 0.3s ease-out;
 }
 
-/* Das Logo ist 52 px hoch, damit die obere Zeile immer gleich hoch bleibt */
-.logo {
-  display: flex;
-  align-items: center;
-  height: 52px;
+
+.logo{
+    display: flex;
+    align-items: center;
+    height: 52px;
 }
 
-.logo img {
-  width: 74px;
+.logo img{
+    width: 74px;
 }
 
-/* Die Desktop-Links sind auf dem Handy ausgeblendet */
-.nav-left,
-.nav-right {
-  display: none;
+/* weil wir hier nur mobile anlegen*/
+.nav-left, .nav-right{
+    display: none;
 }
 
-/* Alle Buttons im Header ohne Browser-Gestaltung */
-.header button {
-  padding: 0;
-  border: none;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
+/* weil browser immer eigene gestaltung geben (grauerhintergrund, rahmen, schrift), alles vom header übernehmen*/
+.header button{
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
 }
 
-.icon-theme {
-  display: block;
-  width: 22px;
-  height: 22px;
-  color: var(--highlight);
+.icon-theme{
+    display: block;
+    width: 22px;
+    height: 22px;
 }
 
-.theme-button-icon {
-  margin-left: auto;
+.icon-dark{
+    display: none;
+}
+
+body.dark .icon-light{
+    display: none;
+}
+
+body.dark .icon-dark{
+    display: block;
+}
+
+.theme-button-icon{
+    margin-left: auto;
 }
 
 .menu-button {
-  margin-left: 23px;
+    margin-left: 23px;
 }
 
-.menu-button svg {
-  display: block;
-  width: 24px;
-  height: 18px;
+.menu-button img {
+    display: block;
+    width: 24px;
+    height: 18px;
 }
 
 .menu-button .icon-close {
-  display: none;
+    display: none;
 }
 
-/* Aufgeklapptes Menü */
-/* Abstand links 4 px und rechts 2 px: So beginnen und enden
-   die Linien wie in Figma 24 px vom Rand */
+/*Im dark modus werden die weissen icons schwarz*/
+body.dark .icon-burger, body.dark .icon-close {
+    filter: invert(1);
+}
+
+/* aufgeklapptes menü, durch width und flexwrap vom header in eine neue zeile gepusht, normalfall menü zu*/
 .nav-mobile {
-  display: none;
-  width: 100%;
-  margin: 0 2px 0 4px;
-  padding-bottom: 28px;
+    display: none;
+    width: 100%;
+    margin: 0 2px 0 4px;
+    padding-bottom: 28px;
 }
 
 .header.open {
-  border-radius: 30px;
+    border-radius: 30px;
 }
-
+/*ausnahme: der header hat open, dann ist menü offen*/
 .header.open .nav-mobile {
-  display: block;
+    display: block;
 }
 
 .header.open .icon-burger {
-  display: none;
+    display: none;
 }
 
 .header.open .icon-close {
-  display: block;
+    display: block;
 }
 
 .nav-mobile ul {
-  padding: 0;
-  list-style: none;
+    padding: 0;
+    list-style: none;
 }
 
 .nav-mobile li {
-  margin-top: 17px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--text-1);
+    margin-top: 17px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--text-1);
 }
 
 .nav-mobile li:first-child {
-  margin-top: 22px;
-  padding-bottom: 3px;
+    margin-top: 22px;
+    padding-bottom: 3px;
 }
 
 .nav-mobile li:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
+    padding-bottom: 0;
+    border-bottom: none;
 }
 
 .nav-mobile a, .nav-mobile .theme-button {
-  font-family: "Futura Condensed", "Anton", sans-serif;
-  font-size: 50px;
-  line-height: 45px;
-  text-decoration: none;
+    font-family: "Futura Condensed", "Anton", sans-serif;
+    font-size: 50px;
+    line-height: 45px;
+    text-decoration: none;
 }
-
-/* Jeder Link hat unten einen durchsichtigen Rahmen von 3 px.
-   Bei der aktuellen Seite wird er farbig (Linie «THIS PAGE»). */
+/*inline-block, damit die linie nr so breit ist, wie das wort*/
 .nav-mobile a {
-  display: inline-block;
-  line-height: 42px;
-  border-bottom: 3px solid transparent;
+    display: inline-block;
+    line-height: 42px;
+    border-bottom: 3px solid transparent;
 }
 
 .nav-mobile a.active {
-  border-bottom-color: var(--highlight);
+   border-bottom-color: var(--highlight);
 }
 
 .nav-mobile .theme-button {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
 }
 
-/* Hover: Schrift wird pink */
-.nav-mobile a:hover,
-.nav-mobile .theme-button:hover {
-  color: var(--primary);
+/* hover: schrift wird pink*/
+.nav-mobile a:hover, .nav-mobile .theme-button:hover{
+    color: var(--primary);
 }
 
+/* ====================================
+05 BUTTONS (ABOUT ME, CONTACT ME, SEND)
+   ==================================== */
 
-/* =========================================================
-   05 BUTTONS (ABOUT ME, CONTACT ME, SEND)
-   Hover: Lime. Klick: Weiss.
-   ========================================================= */
+/*mit display block wird <a> nicht mehr inline und kann width und height annehmen*/
 .button {
-  display: block;
-  width: 154px;
-  height: 56px;
-  padding: 0;
-  border: none;
-  border-radius: 50px;
-  background-color: var(--primary);
-  color: #ffffff;
-  font-family: "Futura Condensed", "Anton", sans-serif;
-  font-size: 25px;
-  line-height: 56px;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
+    display: block;
+    width: 154px;
+    height: 56px;
+    padding: 0;
+    border: none;
+    border-radius: 50px;
+    background-color: var(--primary);
+    color: #ffffff;
+    font-family: "Futura Condensed", "Anton", sans-serif;
+    font-size: 25px;
+    line-height: 56px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
 }
 
-.button:hover {
-  background-color: var(--accent-2);
-  color: #000000;
+.button:hover{
+    background-color: var(--accent-2);
+    color: #000000;
 }
 
-.button:active {
-  background-color: #ffffff;
-  color: #000000;
+.button:active{
+    background-color: #ffffff;
+    color: #000000;
 }
 
-/* Text über einem Button */
-.cta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  text-align: center;
+/*text mit button darunter (eine frage? etc.), gap und nicht margin hier, damit es nur zwischen den elementen wirkt*/
+.cta{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
 }
 
-
-/* =========================================================
-   06 HOME
-   ========================================================= */
-.hero-text {
-  margin-top: 5px;
+/* ====================================
+06 HOME
+   ==================================== */
+.hero-text{
+    margin-top: 5px;
 }
 
-/* --- Schläger und Bälle --- */
-.picture {
-  position: relative;
-  width: 250px;
-  margin: 61px auto 0;
+/*Schläger und Bälle, durch relative beziehen sich die nummern auf den schläger und nicht body
+links und rechts auto = zentriert - damit zentriert braucht es eine feste breite*/
+.picture{
+    position: relative;
+    width: 264px;
+    margin: 61px auto 0;
 }
 
-.racket-img {
-  width: 100%;
+.racket-img{
+    width: 100%;
 }
 
-.balls {
-  width: 162px;
-  margin-top: 10px;
+.balls{
+    width: 156px;
+    margin: 0 auto;
 }
 
-/* --- Nummern am Schläger (Klick springt zur Infobox) --- */
-.number {
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border: 2px solid #000000;
-  border-radius: 50%;
-  background-color: #fe4edf;
-  color: #000000;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 18px;
-  text-align: center;
-  text-decoration: none;
+/*Nummern am Schläger, borderradius aus quadrat kreis*/
+.number{
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #000000;
+    border-radius: 50%;
+    background-color: #fe4edf;
+    color: #000000;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+    text-decoration: none;
 }
 
-.number:hover {
-  background-color: var(--accent-2);
+.number:hover{
+    background-color: var(--accent-2);
 }
 
-.number:active {
-  background-color: #ffffff;
+.number:active{
+    background-color: #ffffff;
 }
 
 .number-1 {
-  left: 68px;
-  top: 7px;
+    left: 75px; top: 7px;
 }
 
 .number-2 {
-  left: 117px;
-  top: 45px;
+    left: 124px; top: 45px;
 }
 
 .number-3 {
-  left: 81px;
-  top: 340px;
+    left: 95px; top: 316px;
 }
 
 .number-4 {
-  left: 151px;
-  top: 318px;
+    left: 179px; top: 255px;
 }
-
 .number-5 {
-  left: 106px;
-  top: 573px;
+    left: 132px; top: 520px;
 }
 
 .number-6 {
-  left: 110px;
-  top: 660px;
+    left: 90px; top: 687px;
 }
 
-/* Die Linien gibt es nur auf dem Desktop */
+/*Die linien gibt es nur auf dem Desktop*/
 .lines {
-  display: none;
+    display: none;
 }
 
-/* --- Infoboxen ---
-   Geschlossen: Nummer, Name und Plus.
-   Offen (Klasse «open»): Die Box wird grösser, der Text
-   erscheint. Wie Smart Animate in Figma: 0.3 s, Ease out. */
-.infoboxes {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 94px;
+/* Infoboxen
+Geschlossen: name, nummer und plus
+Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
+
+.infoboxes{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 51px;
 }
 
 .infobox {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 71px;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid transparent;
-  border-radius: 20px;
-  background-color: var(--primary);
-  color: #000000;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: width 0.3s ease-out, height 0.3s ease-out;
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 71px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    background-color: var(--primary);
+    color: #000000;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: width 0.3s ease-out, height 0.3s ease-out;
 }
 
 .infobox:hover {
-  background-color: var(--accent-2);
+    background-color: var(--accent-2);
 }
 
-.infobox-number,
-.infobox-name,
-.infobox-text,
-.infobox-plus {
-  position: absolute;
-  transition: opacity 0.3s ease-out;
+.infobox-number, .infobox-name, .infobox-text, .infobox-plus {
+    position: absolute;
+    transition: opacity 0.3s ease-out;
 }
 
 .infobox-number {
-  left: 21px;
-  top: 5px;
-  font-family: "Futura Italic", "Jost", sans-serif;
-  font-size: 18px;
-  font-style: italic;
-  line-height: 27px;
+    left: 21px;
+    top: 5px;
+    font-family: "Futura Italic", "Jost", sans-serif;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 27px;
 }
 
 .infobox-name {
-  left: 21px;
-  top: 24px;
-  font-family: "Futura Condensed", "Anton", sans-serif;
-  font-size: 35px;
-  line-height: 35px;
+    left: 21px;
+    top: 24px;
+    font-family: "Futura Condensed", "Anton", sans-serif;
+    font-size: 35px;
+    line-height: 35px;
 }
 
-/* Plus-Zeichen: schwarzer Kreis mit zwei weissen Strichen */
+/*der schwarze kreis*/
 .infobox-plus {
-  right: 17px;
-  top: 19px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background-color: #000000;
+    right: 17px;
+    top: 19px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #000000;
+}
+/*before ist waagerecht und after senkrecht, content muss damit sie erscheinen*/
+.infobox-plus::before , .infobox-plus::after {
+    content: "";
+    position: absolute;
+    /*left top schieb es in die obere linke enke des strichs in die mitte des kreises, translate schiebt es in die mitte nach oben links mittig*/
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 2px;
+    background-color: #ffffff;
+    transform: translate(-50%, -50%);
 }
 
-.infobox-plus::before,
 .infobox-plus::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 12px;
-  height: 2px;
-  background-color: #ffffff;
-  transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) rotate(90deg);
 }
 
-.infobox-plus::after {
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-
+/*left und right, damit er weiss, wann text umbrechen und nicht darüber hinaus*/
 .infobox-text {
-  left: 15px;
-  right: 16px;
-  top: 13px;
-  color: var(--text-1);
-  opacity: 0;
+    left: 15px;
+    right: 16px;
+    top: 13px;
+    color: var(--text-1);
+    opacity: 0;
 }
 
-.infobox-text strong {
-  display: block;
-  line-height: 27px;
+.infobox-text strong{
+    display: block;
+    line-height: 27px;
 }
 
-/* Offene Infobox */
+/*offene Infobox*/
 .infobox.open {
-  height: 200px;
-  border-color: #000000;
-  background-color: var(--primary);
+    height: 200px;
+    border-color: #000000;
+    background-color: var(--primary);
 }
 
-.infobox.open .infobox-number,
-.infobox.open .infobox-name {
-  opacity: 0;
+.infobox.open .infobox-number, .infobox.open .infobox-name {
+    opacity: 0;
 }
 
 .infobox.open .infobox-text {
-  opacity: 1;
+    opacity: 1;
 }
 
-/* Aus dem Plus wird ein kleines Minus */
+/*aus dem plus wird ein minus*/
 .infobox.open .infobox-plus {
-  right: 22px;
-  top: 13px;
-  width: 19px;
-  height: 19px;
+    right: 22px;
+    top: 13px;
+    width: 19px;
+    height: 19px;
 }
 
 .infobox.open .infobox-plus::before {
-  width: 9px;
+    width: 9px;
 }
 
 .infobox.open .infobox-plus::after {
-  display: none;
+    display: none;
 }
 
-/* --- Funfacts --- */
-.funfacts {
-  margin-top: 44px;
-  padding: 17px 16px 16px;
-  border-radius: 20px;
-  background-color: var(--bg-2);
-  color: var(--text-1);
-  transition: background-color 0.3s ease-out, color 0.3s ease-out;
+/* Funfacts*/
+.funfacts{
+    margin-top: 44px;
+    padding: 17px 16px 16px;
+    border-radius: 20px;
+    background-color: var(--bg-2);
+    color: var(--text-1);
+    transition: background-color 0.3s ease-out, color 0.3s ease-out;
 }
 
-.funfacts h2 {
-  padding-left: 4px;
-  color: var(--accent-2);
+.funfacts h2{
+    padding-left: 4px;
+    color: var(--accent-2);
 }
 
 .funfact-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 22px;
 }
 
+/*farbe mit transparenz, deswegen 0.3*/
 .funfact {
-  padding: 11px 18px 25px;
-  border-radius: 20px;
-  background-color: rgba(102, 146, 112, 0.3);
+    padding: 11px 18px 25px;
+    border-radius: 20px;
+    background-color: rgba(102, 146, 112, 0.3);
 }
 
 .funfact-number {
-  font-family: "Futura Condensed", "Anton", sans-serif;
-  font-size: 35px;
-  line-height: 35px;
-  color: var(--accent-2);
+    font-family: "Futura Condensed", "Anton", sans-serif;
+    font-size: 35px;
+    line-height: 35px;
+    color: var(--accent-2);
 }
 
 .funfact h3 {
-  margin-top: 12px;
-  font-size: 14px;
+    margin-top: 12px;
+    font-size: 14px;
 }
 
-/* --- Call to Action unten --- */
+/*call to action unten*/
 .cta-row {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 31px;
-  margin-top: 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 31px;
+    margin-top: 42px;
 }
 
-
-/* =========================================================
-   07 ABOUT ME
-   ========================================================= */
+/* ====================================
+07 ABOUT ME
+   ==================================== */
 .intro {
-  margin-top: 51px;
+    margin-top: 51px;
 }
 
 .intro-text {
-  margin-top: 51px;
+    margin-top: 51px;
 }
 
 .intro-text p {
-  margin-top: 11px;
+    margin-top: 11px;
 }
 
 .highlight {
-  font-family: "Futura Condensed", "Anton", sans-serif;
-  font-size: 35px;
-  line-height: 35px;
-  color: var(--accent-1);
+    font-family: "Futura Condensed", "Anton", sans-serif;
+    font-size: 35px;
+    line-height: 35px;
+    color: var(--accent-1);
 }
 
-/* --- Box «Mein Racket» --- */
+/*Box: mein Racket*/
 .my-racket {
-  margin-top: 51px;
-  padding: 17px 16px 16px;
-  border-radius: 20px;
-  background-color: var(--bg-2);
-  color: var(--text-1);
-  transition: background-color 0.3s ease-out, color 0.3s ease-out;
+    margin-top: 51px;
+    padding: 17px 16px 16px;
+    border-radius: 20px;
+    background-color: var(--bg-2);
+    color: var(--text-1);
+    transition: background-color 0.3s ease-out, color 0.3s ease-out;
 }
 
 .my-racket h2 {
-  padding-left: 4px;
-  color: var(--accent-2);
+    padding-left: 4px;
+    color: var(--accent-2);
 }
 
 .my-racket > p {
-  margin-top: 19px;
-  padding-left: 4px;
+    margin-top: 19px;
+    padding-left: 4px;
 }
 
 .stat-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 51px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 51px;
 }
 
 .stat {
-  height: 77px;
-  padding: 13px 20px 0;
-  border-radius: 20px;
-  background-color: rgba(102, 146, 112, 0.3);
+    height: 77px;
+    padding: 13px 20px 0;
+    border-radius: 20px;
+    background-color: rgba(102, 146, 112, 0.3);
+
 }
 
 .stat-value, .favorite-value {
-  font-family: "Futura Condensed", "Anton", sans-serif;
-  font-size: 35px;
-  line-height: 35px;
+    font-family: "Futura Condensed", "Anton", sans-serif;
+    font-size: 35px;
+    line-height: 35px;
+
 }
 
 .stat-value {
-  margin-top: 5px;
+    margin-top: 5px;
 }
 
-/* --- Auf dem Platz --- */
+/* Auf dem platz*/
+
 .court {
-  margin-top: 51px;
+    margin-top: 51px;
 }
 
 .court-text p {
-  margin-top: 8px;
+    margin-top: 8px;
 }
 
 .court-photo {
-  margin-top: 51px;
+    margin-top: 51px;
 }
 
-/* --- Lieblings-Karten (pink in beiden Farbmodi) --- */
+/*Lieblingskarten, pink in beiden modis*/
+
 .favorite-list {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  margin-top: 51px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 51px;
 }
 
 .favorite {
-  height: 91px;
-  padding: 14px 22px 0;
-  border-radius: 20px;
-  background-color: #fe4edf;
-  color: #000000;
-  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+    height: 91px;
+    padding: 14px 22px 0;
+    border-radius: 20px;
+    background-color: #fe4edf;
+    color: #000000;
+    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
 }
 
+
 .favorite-value {
-  margin-top: 12px;
+    margin-top: 12px;
 }
 
 .cta-about {
-  gap: 0;
-  margin-top: 51px;
+    margin-top: 51px;
 }
 
 .cta-about .subtitle {
-  max-width: 200px;
+    max-width: 200px;
 }
 
 
-/* =========================================================
-   08 CONTACT
-   ========================================================= */
+/* ====================================
+08 CONTACT
+   ==================================== */
+
 .page-contact .subtitle {
-  max-width: 250px;
+    max-width: 250px;
 }
 
 .contact {
-  margin-top: 51px;
+    margin-top: 51px;
 }
 
+
 .contact-photo {
-  height: 200px;
-  object-fit: cover;
-  object-position: center 65%;
+    height: 200px;
+    object-fit: cover;
+    object-position: center 65%;
 }
 
 .contact-form {
-  margin-top: 51px;
+    margin-top: 51px;
 }
 
 .field {
-  margin-top: 16px;
+    margin-top: 16px;
 }
 
 .field-row .field:first-child {
-  margin-top: 0;
+    margin-top: 0;
 }
 
 .field label {
-  display: block;
-  margin-bottom: 9px;
-  padding-left: 6px;
+    display: block;
+    margin-bottom: 9px;
+    padding-left: 6px;
 }
 
 .field input, .field textarea {
-  width: 100%;
-  height: 52px;
-  padding: 0 20px;
-  border: 2px solid transparent;
-  border-radius: 50px;
-  background-color: var(--field);
-  color: #000000;
-  font: inherit;
-  outline: none;
+    width: 100%;
+    height: 52px;
+    padding: 0 20px;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    background-color: var(--field) ;
+    color: #000000;
+    font: inherit;
+    outline: none;
 }
 
 .field textarea {
-  height: 170px;
-  padding-top: 15px;
-  border-radius: 20px;
-  resize: none;
+    height: 170px;
+    padding-top: 15px;
+    border-radius: 20px;
+    resize: none;
 }
 
 .field input::placeholder, .field textarea::placeholder {
-  color: var(--text-2);
+    color: var(--text-2);
 }
 
-/* Klick ins Feld: pinker Rahmen */
+/* Klick ins Feld > pinker Rahmen */
 .field input:focus, .field textarea:focus {
-  border-color: var(--accent-1);
+    border-color: var(--accent-1);
 }
 
 .send-button {
-  margin: 16px 0 0 auto;
+    margin: 16px 0 0 auto;
 }
 
+/* ====================================
+ 09 IMPRESSUM
+   ==================================== */
 
-/* =========================================================
-   09 IMPRESSUM
-   ========================================================= */
 .legal {
-  margin-top: 0;
+    margin-top: 0;
 }
 
 .legal h2 + p, .legal h3 {
-  margin-top: 27px;
+    margin-top: 27px;
 }
 
 .legal h3 {
-  font-size: 14px;
+    font-size: 14px;
 }
 
+/* ====================================
+10 FOOTER
+   ==================================== */
 
-/* =========================================================
-   10 FOOTER
-   ========================================================= */
 .footer {
-  display: flex;
-  justify-content: space-between;
-  margin: 0 16px;
-  padding: 9px 13px 12px;
-  border-top: 2px solid var(--text-3);
-  font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 16px;
+    padding: 9px 13px 12px;
+    border-top: 2px solid var(--text-3);
+    font-size: 12px;
 }
 
 .footer a {
-  text-decoration: none;
-}
-
-
-/* =========================================================
-   11 DESKTOP (ab 1024 px)
-   ========================================================= */
-@media (min-width: 1024px) {
-
-  /* --- Grundlagen --- */
-  body {
-    max-width: 1512px;
-    padding-bottom: 16px;
-    font-weight: 500;
-    font-size: 20px;
-    line-height: 27px;
-    transition-duration: 0.5s;
-  }
-
-  main {
-    padding: 36px 50px 0;
-  }
-
-  h1 {
-    margin-bottom: 21px;
-    font-size: 100px;
-    line-height: 100px;
-  }
-
-  h2 {
-    font-size: 60px;
-    line-height: 50px;
-  }
-
-  .subtitle {
-    font-size: 40px;
-    line-height: 50px;
-  }
-
-  .photo {
-    border-radius: 50px;
-  }
-
-  /* --- Header: Links links, Logo in der Mitte, Links rechts --- */
-  .header {
-    height: 58px;
-    margin: 26px 30px 0;
-    padding: 0 19px 0 23px;
-    transition-duration: 0.5s;
-  }
-
-  .nav-left, .nav-right {
-    display: flex;
-    flex: 1;
-    align-items: center;
-  }
-
-  .nav-right {
-    justify-content: flex-end;
-    gap: 18px;
-  }
-
-  .logo {
-    height: 58px;
-  }
-
-  .logo img {
-    width: 117px;
-  }
-
-  .theme-button-icon, .menu-button, .nav-mobile {
-    display: none;
-  }
-
-  .nav-left a, .nav-right a, .nav-left .theme-button {
-    padding: 0 10px;
-    color: var(--text-2);
-    font-family: "Futura Bold", "Jost", sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 27px;
     text-decoration: none;
-    transition: color 0.1s ease-out;
-  }
-
-  /* Hover: Schrift wird pink */
-  .nav-left a:hover, .nav-right a:hover, .nav-left .theme-button:hover {
-    color: var(--primary);
-  }
-
-  /* Linie unter der aktuellen Seite */
-  .nav-left a.active, .nav-right a.active {
-    padding: 0;
-    margin: 0 10px;
-    text-decoration: underline;
-    text-decoration-color: var(--highlight);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 2px;
-  }
-
-  .nav-left .theme-button {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-left: 7px;
-  }
-
-  .nav-left .icon-theme {
-    width: 18px;
-    height: 18px;
-  }
-
-  /* --- Buttons --- */
-  .button {
-    width: 259px;
-    height: 73px;
-    font-size: 40px;
-    line-height: 73px;
-  }
-
-  .cta {
-    gap: 14px;
-    white-space: nowrap;
-  }
-
-  .cta .subtitle {
-    line-height: 27px;
-  }
-
-  /* --- Home --- */
-  .page-home main {
-    padding-bottom: 155px;
-  }
-
-  .hero-text {
-    max-width: 1040px;
-    margin-top: 10px;
-  }
-
-  /* Die Fläche mit Schläger und Infoboxen. Alle Teile darin
-     werden mit position: absolute an die Figma-Position gesetzt. */
-  /* Die Fläche ist breiter als der Inhalt, damit sich auch die
-     rechten Infoboxen nach aussen öffnen können. Bei 1512 px steht
-     sie wie in Figma 26 px eingerückt (1412 - 1386 = 26), auf
-     kleineren Bildschirmen rückt sie nach links. */
-  .racket {
-    position: relative;
-    width: 1414px;
-    height: 1848px;
-    margin: 108px 0 0 calc(50% - 707px);
-  }
-
-  .picture {
-    position: absolute;
-    left: 426px;
-    top: 156px;
-    width: 509px;
-    margin: 0;
-  }
-
-  .balls {
-    width: 330px;
-    margin-top: 20px;
-  }
-
-  /* Auf dem Desktop sind die Nummern kleine Punkte ohne Zahl */
-  .number {
-    z-index: 2;
-    width: 14px;
-    height: 14px;
-    border-width: 1px;
-    font-size: 0;
-  }
-
-  .number-1 {
-    left: 144px;
-    top: 29px;
-  }
-
-  .number-2 {
-    left: 241px;
-    top: 102px;
-  }
-
-  .number-3 {
-    left: 171px;
-    top: 701px;
-  }
-
-  .number-4 {
-    left: 313px;
-    top: 645px;
-  }
-
-  .number-5 {
-    left: 230px;
-    top: 1177px;
-  }
-
-  .number-6 {
-    left: 240px;
-    top: 1358px;
-  }
-
-  .lines {
-    position: absolute;
-    left: 0;
-    top: 0;
-    z-index: 1;
-    display: block;
-    width: 1414px;
-    height: 1874px;
-  }
-
-  .lines line {
-    stroke: var(--text-3);
-    stroke-width: 3;
-  }
-
-  /* Infoboxen: wie Smart Animate in Figma, 0.5 s, Ease out */
-  .infoboxes {
-    margin-top: 0;
-  }
-
-  .infobox {
-    position: absolute;
-    z-index: 3;
-    width: 344px;
-    height: 167px;
-    margin: 0;
-    border: none;
-    border-radius: 50px;
-    transition-duration: 0.5s;
-  }
-
-  .infobox-number, .infobox-name, .infobox-text, .infobox-plus {
-    transition-duration: 0.5s;
-  }
-
-  .infobox-frame {
-    left: 21px;
-    top: 0;
-  }
-
-  .infobox-strings {
-    left: 896px;
-    top: 55px;
-  }
-
-  .infobox-throat {
-    left: 0;
-    top: 703px;
-  }
-
-  .infobox-sizing {
-    left: 882px;
-    top: 815px;
-  }
-
-  .infobox-handle {
-    left: 69px;
-    top: 1163px;
-  }
-
-  .infobox-balls {
-    left: 785px;
-    top: 1347px;
-  }
-
-  .infobox-number {
-    left: 39px;
-    top: 20px;
-    font-size: 40px;
-  }
-
-  .infobox-name {
-    left: 39px;
-    top: 97px;
-    font-size: 60px;
-    line-height: 50px;
-  }
-
-  .infobox-plus {
-    left: 264px;
-    top: 63px;
-    width: 40px;
-    height: 40px;
-  }
-
-  .infobox-plus::before, .infobox-plus::after {
-    width: 18px;
-  }
-
-  .infobox-text {
-    left: 29px;
-    right: auto;
-    top: 18px;
-    width: 460px;
-  }
-
-  .infobox-text strong {
-    font-family: "Futura Bold", "Jost", sans-serif;
-  }
-
-  /* Offene Infoboxen: Grössen aus Figma */
-  .infobox.open {
-    z-index: 4;
-    width: 518px;
-  }
-
-  .infobox.open .infobox-plus {
-    top: 63px;
-    width: 40px;
-    height: 40px;
-    opacity: 0;
-  }
-
-  .infobox-frame.open {
-    height: 308px;
-  }
-
-  .infobox-strings.open {
-    height: 265px;
-  }
-
-  .infobox-throat.open {
-    height: 285px;
-  }
-
-  .infobox-sizing.open, .infobox-handle.open {
-    height: 284px;
-  }
-
-  .infobox-balls.open {
-    width: 535px;
-    height: 284px;
-  }
-
-  .infobox-balls .infobox-text {
-    width: 474px;
-  }
-
-  /* --- Funfacts --- */
-  .funfacts {
-    margin-top: 0;
-    padding: 43px 22px 58px 21px;
-    border-radius: 50px;
-    filter: drop-shadow(7px 7px 2px rgba(0, 0, 0, 0.35));
-    transition-duration: 0.5s;
-  }
-
-  .funfacts h2 {
-    padding-left: 34px;
-  }
-
-  .funfact-list {
-    flex-direction: row;
-    gap: 34px;
-    margin-top: 57px;
-  }
-
-  .funfact {
-    flex: 1;
-    height: 371px;
-    padding: 37px 31px 0;
-    border-radius: 50px;
-  }
-
-  .funfact-number {
-    padding-left: 17px;
-    font-size: 60px;
-    line-height: 50px;
-  }
-
-  .funfact h3 {
-    margin-top: 37px;
-    font-size: 20px;
-  }
-
-  .funfact p:last-child {
-    max-width: 350px;
-  }
-
-  .cta-row {
-    flex-direction: row;
-    justify-content: center;
-    gap: 277px;
-    margin-top: 110px;
-  }
-
-  .cta-row .cta {
-    width: 445px;
-  }
-
-  /* --- About Me --- */
-  .page-about main {
-    padding-bottom: 154px;
-  }
-
-  .intro {
-    display: flex;
-    align-items: flex-start;
-    gap: 24px;
-    margin-top: 14px;
-  }
-
-  .intro-photo {
-    width: 49.3%;
-  }
-
-  .intro-text {
-    width: 40.1%;
-    margin-top: 167px;
-  }
-
-  .intro-text p {
-    margin-top: 40px;
-  }
-
-  .highlight {
-    font-size: 40px;
-    line-height: 54px;
-  }
-
-  .my-racket {
-    margin-top: 100px;
-    padding: 37px 40px 18px;
-    border-radius: 50px;
-    filter: drop-shadow(7px 7px 2px rgba(0, 0, 0, 0.35));
-    transition-duration: 0.5s;
-  }
-
-  .my-racket h2, .my-racket > p {
-    padding-left: 0;
-  }
-
-  .my-racket > p {
-    margin-top: 40px;
-  }
-
-  .stat-list {
-    flex-direction: row;
-    justify-content: space-between;
-    margin-top: 15px;
-  }
-
-  .stat {
-    width: 350px;
-    height: 170px;
-    padding: 44px 20px 0 32px;
-    border-radius: 50px;
-  }
-
-  .stat-value, .favorite-value {
-    margin-top: 27px;
-    font-size: 60px;
-    line-height: 50px;
-  }
-
-  .court {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 100px;
-  }
-
-  .court-text {
-    width: 41.5%;
-    padding-left: 2px;
-  }
-
-  .court-text p {
-    margin-top: 50px;
-  }
-
-  .court-photo {
-    width: 43.8%;
-    margin-top: 0;
-  }
-
-  .favorite-list {
-    flex-direction: row;
-    gap: 99px;
-    margin: 100px 0 0;
-  }
-
-  .favorite {
-    flex: 1;
-    height: 172px;
-    padding: 35px 28px 0;
-    border-radius: 50px;
-  }
-
-  .cta-about {
-    gap: 42px;
-    margin-top: 100px;
-  }
-
-  .cta-about .subtitle, .page-contact .subtitle {
-    max-width: none;
-  }
-
-  /* --- Contact --- */
-  .page-contact main {
-    padding-bottom: 154px;
-  }
-
-  .contact {
-    display: flex;
-    gap: 39px;
-    margin-top: 14px;
-  }
-
-  .contact-photo {
-    width: 21.2%;
-    height: 652px;
-    opacity: 0.8;
-  }
-
-  .contact-form {
-    flex: 1;
-    margin-top: 0;
-  }
-
-  /* Name und E-Mail nebeneinander */
-  .field-row {
-    display: flex;
-    gap: 40px;
-  }
-
-  .field-row .field {
-    flex: 1;
-    margin-top: 0;
-  }
-
-  .field label {
-    margin-bottom: 8px;
-    padding-left: 0;
-  }
-
-  .field input, .field textarea {
-    height: 77px;
-    padding: 0 27px;
-  }
-
-  .field textarea {
-    height: 367px;
-    padding-top: 26px;
-    border-radius: 50px;
-  }
-
-  .send-button {
-    margin-top: 29px;
-  }
-
-  /* --- Impressum --- */
-  .page-impressum main {
-    padding-bottom: 154px;
-  }
-
-  .legal {
-    max-width: 857px;
-    margin-top: 15px;
-  }
-
-  .legal .subtitle {
-    line-height: 27px;
-  }
-
-  .legal h3 {
-    font-size: 20px;
-  }
-
-  /* --- Footer --- */
-  .footer {
-    margin: 0 40px;
-    padding: 22px 29px 6px 29px;
-    border-top-width: 3px;
-    font-size: 20px;
-  }
 }
+
+/* ====================================
+11 DESKTOP
+   ==================================== */
