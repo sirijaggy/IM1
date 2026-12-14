@@ -61,7 +61,7 @@ body {
     color: var(--text-3) ;
     font-family: "Montserrat", Arial, sans-serif ;
     font-size: 14px ;
-    line-height: 15px ;
+    line-height: 1.5 ;
     transition: background-color 0.3s ease-out, color 0.3s ease-out;
 }
 
@@ -181,7 +181,7 @@ body.dark .icon-dark{
     display: block;
 }
 
-.theme-button-icon{
+.theme-button-mobile{
     margin-left: auto;
 }
 
@@ -562,7 +562,7 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
 }
 
 /*call to action unten*/
-.cta-row {
+.cta-column {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -782,10 +782,134 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
     font-size: 12px;
 }
 
-.footer a {
-    text-decoration: none;
-}
-
 /* ====================================
-11 DESKTOP
+11 DESKTOP ab 1024px (media query)
    ==================================== */
+
+@media (min-width: 1024px) {
+
+    /*Grundlagen*/
+    body {
+        max-width: 1512px;
+        padding-bottom: 16px;
+        font-weight: 500;
+        font-size: 20px;
+        line-height: 27px;
+        transition-duration: 0.5s;
+    }
+
+    main {
+        padding: 36px 50px 0;
+    }
+
+    h1 {
+        margin-bottom: 21px;
+        font-size: 100px;
+        line-height: 100px;
+    }
+
+    h2 {
+        font-size: 60px;
+        line-height: 50px;
+    }
+
+    .subtitle {
+        font-size: 40px;
+        line-height: 50px;
+    }
+
+    .photo {
+        border-radius: 50px;
+    }
+
+    /*Header: Links links, Logo in der mitte, links rechts*/
+
+    .header {
+        position: static;
+        height: 58px;
+        margin: 26px 30px 0;
+        padding: 0 19px 0 23px;
+        transition-duration: 0.5s;
+    }
+
+    .nav-left, .nav-right {
+        display: flex;
+        flex: 1;
+        align-items: center;
+    }
+
+    .nav-right {
+        justify-content: flex-end;
+        gap: 18px;
+    }
+
+    .logo {
+        height: 58px;
+    }
+
+    .logo img {
+        width: 117px;
+    }
+
+    /*Mobile elemente ausbledne, auch wenn das menü offen ist*/
+
+    .theme-button-mobile, .menu-button, .nav-mobile, .header.open .nav-mobile {
+        display: none;
+    }
+
+    .nav-left a, .nav-right a, .nav-left .theme-button {
+        padding: 0 10px;
+        color: var(--text-2);
+        font-family: "Futura Bold", "Jost", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 27px;
+        text-decoration: none;
+        transition: color 0.1s ease-out;
+    }
+
+    /*Hover: Schrift wird pink*/
+
+    .nav-left a:hover, .nav-right a:hover, .nav-left .theme-button:hover {
+        color: var(--primary);
+    }
+
+    /*Linie unter der aktuellen Seite*/
+    .nav-left a.active, .nav-right a.active {
+        text-decoration: underline;
+        text-decoration-color: var(--highlight);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 2px;
+    }
+
+    .nav-left .theme-button {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-left: 7px;
+    }
+
+    .nav-left .icon-theme {
+        width: 18px;
+        height: 18px;
+    }
+
+    /*Buttons*/
+
+    .button {
+        width: 259px;
+        height: 73px;
+        font-size: 40px;
+        line-height: 73px;
+    }
+
+    .cta {
+        gap: 14px;
+        white-space: nowrap;
+    }
+
+    .cta .subtitle {
+        line-height: 27px;
+    }
+
+}

@@ -53,7 +53,8 @@ infoboxes.forEach(function (infobox) {
 const numbers = document.querySelectorAll(".number");
 
 numbers.forEach(function (number){
-    number.addEventListener("click", function (event) {
+    number.addEventListener("click" +
+        "", function (event) {
         //den normalen sprung des links verhindern
         event.preventDefault();
 
