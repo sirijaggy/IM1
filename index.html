@@ -6,7 +6,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How About Tennis? - Das Racket einfach erklärt</title>
+  <title>How About Tennis – Das Racket einfach erklärt</title>
   <meta name="description" content="Ein Tennisschläger besteht aus mehr als Rahmen und Saiten. Klick dich durch die sechs Teile des Rackets.">
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Jost:ital,wght@0,700;1,500&amp;family=Montserrat:wght@400;500;700&amp;display=swap">
@@ -15,15 +15,15 @@
 
 <body class="page-home">
 
-    <!-- Desktop Header -->
+    <!-- Header -->
   <header class="header">
 
     <nav class="nav-left">
-      <a href="index.html" class="active">HOME</a>
-      <button class="theme-button">
+      <a href="index.html" class="active" lang="en">Home</a>
+      <button class="theme-button" lang="en">
         <img class="icon-theme icon-light" src="img/icon-theme-lime.svg" alt="" width="22" height="22">
         <img class="icon-theme icon-dark" src="img/icon-theme-pink.svg" alt="" width="22" height="22">
-        FARBMODUS
+        Theme
       </button>
     </nav>
 
@@ -33,8 +33,8 @@
     </a>
 
     <nav class="nav-right">
-      <a href="about.html">ABOUT ME</a>
-      <a href="contact.html">CONTACT</a>
+      <a href="about.html" lang="en">About Me</a>
+      <a href="contact.html" lang="en">Contact</a>
     </nav>
 
     <!-- Mobile Farbmodus und BurgerIcon -->
@@ -42,7 +42,7 @@
       <img class="icon-theme icon-light" src="img/icon-theme-lime.svg" alt="" width="22" height="22">
       <img class="icon-theme icon-dark" src="img/icon-theme-pink.svg" alt="" width="22" height="22">
     </button>
-    <button class="menu-button" aria-label="Menü öffnen">
+    <button class="menu-button" aria-label="Menü" aria-expanded="false">
       <img class="icon-burger" src="img/icon-burger.svg" alt="" width="24" height="18">
       <img class="icon-close" src="img/icon-close.svg" alt="" width="18" height="18">
     </button>
@@ -50,12 +50,12 @@
     <!-- geöffnetes Mobile Menu -->
     <nav class="nav-mobile">
       <ul>
-        <li><a href="index.html" class="active">HOME</a></li>
-        <li><a href="about.html">ABOUT ME</a></li>
-        <li><a href="contact.html">CONTACT</a></li>
+        <li><a href="index.html" class="active" lang="en">Home</a></li>
+        <li><a href="about.html" lang="en">About Me</a></li>
+        <li><a href="contact.html" lang="en">Contact</a></li>
         <li>
-          <button class="theme-button">
-            FARBMODUS
+          <button class="theme-button" lang="en">
+            Theme
             <img class="icon-theme icon-light" src="img/icon-theme-lime.svg" alt="" width="22" height="22">
             <img class="icon-theme icon-dark" src="img/icon-theme-pink.svg" alt="" width="22" height="22">
           </button>
@@ -66,7 +66,7 @@
 
   <main>
     <section class="hero">
-      <h1>HOW ABOUT TENNIS</h1>
+      <h1 lang="en">How About Tennis</h1>
       <p class="subtitle">Das Racket einfach erklärt.</p>
       <p class="hero-text">Ein Tennisschläger besteht aus mehr als Rahmen und Saiten. Klick dich durch die sechs Teile und finde heraus, was sie für dein Spiel bedeuten.</p>
     </section>
@@ -76,74 +76,74 @@
       <div class="picture">
         <img class="racket-img" src="img/racket.png" alt="Pinker Tennisschläger" width="509" height="1265">
         <img class="balls" src="img/tennisball.png" alt="Vier gelbe Tennisbälle" width="330" height="307">
-        <a class="number number-1" href="#frame">1</a>
-        <a class="number number-2" href="#strings">2</a>
-        <a class="number number-3" href="#throat">3</a>
-        <a class="number number-4" href="#sizing">4</a>
-        <a class="number number-5" href="#handle">5</a>
-        <a class="number number-6" href="#balls">6</a>
+        <a class="number number-1" href="#frame" aria-label="Zu Frame springen">1</a>
+        <a class="number number-2" href="#strings" aria-label="Zu Strings springen">2</a>
+        <a class="number number-3" href="#throat" aria-label="Zu Throat springen">3</a>
+        <a class="number number-4" href="#sizing" aria-label="Zu Sizing springen">4</a>
+        <a class="number number-5" href="#handle" aria-label="Zu Handle springen">5</a>
+        <a class="number number-6" href="#balls" aria-label="Zu Balls springen">6</a>
       </div>
 
       <img class="lines" src="img/lines.svg" alt="" width="1414" height="1874">
 
 
       <div class="infoboxes">
-        <button class="infobox infobox-frame" id="frame">
-          <span class="infobox-number">01</span>
-          <span class="infobox-name">FRAME</span>
+        <button class="infobox infobox-frame" id="frame" aria-expanded="false">
+          <span class="infobox-number" >01</span>
+          <span class="infobox-name" lang="en">Frame</span>
           <span class="infobox-plus"></span>
           <span class="infobox-text">
-            <strong>FRAME</strong>
+            <strong lang="en">Frame</strong>
             Der Rahmen ist das tragende Gerüst eines Tennisschlägers und bestimmt Kontrolle, Power und das Schlaggefühl.<br>Er besteht aus zwei Teilen: Der Kopf hält die Bespannung und das Herz ist der Übergang zum Griff. Wichtig ist dabei die Rahmenstärke: Dicke Rahmen erzeugen mehr Power, dünne Rahmen bieten mehr Ballgefühl.
           </span>
         </button>
 
-        <button class="infobox infobox-strings" id="strings">
+        <button class="infobox infobox-strings" id="strings" aria-expanded="false">
           <span class="infobox-number">02</span>
-          <span class="infobox-name">STRINGS</span>
+          <span class="infobox-name" lang="en">Strings</span>
           <span class="infobox-plus"></span>
           <span class="infobox-text">
-            <strong>STRINGS</strong>
+            <strong lang="en">Strings</strong>
             Die Hauptsaiten verlaufen vertikal und die Quersaiten horizontal. Zusammen bilden sie die Schlagfläche, mit der du den Ball triffst. Die Spannung, die du für deine Saiten wählst, beeinflusst dein Spiel: Eine tiefe Bespannungshärte erhöht die Power, eine höhere unterstützt die Kontrolle.
           </span>
         </button>
 
-        <button class="infobox infobox-throat" id="throat">
+        <button class="infobox infobox-throat" id="throat" aria-expanded="false">
           <span class="infobox-number">03</span>
-          <span class="infobox-name">THROAT</span>
+          <span class="infobox-name" lang="en">Throat</span>
           <span class="infobox-plus"></span>
           <span class="infobox-text">
-            <strong>THROAT</strong>
+            <strong lang="en">Throat</strong>
             Unter dem Kopf des Schlägers befindet sich das Herzstück. Ein offenes Herz macht den Schläger aerodynamischer, wenn du ihn zum Ball schwingst. Das ermöglicht dir, schneller zu schwingen und mehr Power sowie Geschwindigkeit bei deinen Schlägen zu erzeugen. Der Teil des Schlägers am oberen Ende des Halses ist das Joch.
           </span>
         </button>
 
-        <button class="infobox infobox-sizing" id="sizing">
+        <button class="infobox infobox-sizing" id="sizing" aria-expanded="false">
           <span class="infobox-number">04</span>
-          <span class="infobox-name">SIZING</span>
+          <span class="infobox-name" lang="en">Sizing</span>
           <span class="infobox-plus"></span>
           <span class="infobox-text">
-            <strong>SIZING</strong>
+            <strong lang="en">Sizing</strong>
             Ein schwererer Schläger gibt dir mehr Power und Stabilität, ein leichterer Schläger ist manövrierfähiger. Die Kopfgrösse hat einen grossen Einfluss auf die Power und Kontrolle des Schlägers. Eine Vergrösserung des Schlägerkopfes sorgt für mehr Power, ein kleinerer Kopf eine geringere Power und mehr Kontrolle.
           </span>
         </button>
 
-        <button class="infobox infobox-handle" id="handle">
+        <button class="infobox infobox-handle" id="handle" aria-expanded="false">
           <span class="infobox-number">05</span>
-          <span class="infobox-name">HANDLE</span>
+          <span class="infobox-name" lang="en">Handle</span>
           <span class="infobox-plus"></span>
           <span class="infobox-text">
-            <strong>HANDLE</strong>
+            <strong lang="en">Handle</strong>
             Das ist der Teil des Schlägers, den du festhältst. Er ist in verschiedenen Grössen erhältlich – achte darauf, dass er weder zu klein noch zu gross ist, da dies das Spielen angenehmer macht. Darum ist das Griffband gewickelt, welches für mehr Komfort sorgt, Schweiss absorbiert und dir die volle Kontrolle über den Schläger ermöglicht.
           </span>
         </button>
 
-        <button class="infobox infobox-balls" id="balls">
+        <button class="infobox infobox-balls" id="balls" aria-expanded="false">
           <span class="infobox-number">06</span>
-          <span class="infobox-name">BALLS</span>
+          <span class="infobox-name" lang="en">Balls</span>
           <span class="infobox-plus"></span>
           <span class="infobox-text">
-            <strong>BALLS</strong>
+            <strong lang="en">Balls</strong>
             Ein Tennisball besteht aus einem hohlen Gummikern, der unter Druck steht und mit einem filzähnlichen Gewebe überzogen ist:<br>Druckbälle haben einen Innendruck für hohe Power und optimales Springverhalten. Drucklose Bälle bestehen aus dickerem Gummi ohne Innendruck. Sie springen durch die Beschaffenheit des Gummis ab.
           </span>
         </button>
@@ -151,7 +151,7 @@
     </div>
 
     <section class="funfacts">
-      <h2>FUNFACTS</h2>
+      <h2 lang="en">Funfacts</h2>
       <div class="funfact-list">
         <article class="funfact">
           <p class="funfact-number">1</p>
@@ -173,21 +173,21 @@
       </div>
     </section>
 
-    <div class="cta-column">
+    <div class="cta-list">
       <div class="cta">
-        <p class="subtitle">ETWAS ÜBER MICH</p>
-        <a class="button" href="about.html">ABOUT ME</a>
+        <p class="subtitle">Etwas über mich</p>
+        <a class="button" href="about.html" lang="en">About Me</a>
       </div>
 
       <div class="cta">
-        <p class="subtitle">HAST DU EINE FRAGE?</p>
-        <a class="button" href="contact.html">CONTACT ME</a>
+        <p class="subtitle">Hast du eine Frage?</p>
+        <a class="button" href="contact.html" lang="en">Contact Me</a>
       </div>
     </div>
   </main>
 
   <footer class="footer">
-    <p>© 2026 HOW ABOUT TENNIS - IM1</p>
+    <p lang="en">© 2026 How About Tennis - IM1</p>
     <a href="impressum.html">Impressum</a>
   </footer>
 

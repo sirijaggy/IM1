@@ -32,6 +32,10 @@ body {
     --accent-2: #d6ff00;
     --field: #ffffff;
     --highlight: #d6ff00;
+    --placeholder: #757575;
+    /* Formen: gelten für Handy und Desktop, Light und Dark */
+    --radius: 30px;
+    --line: 2px;
 }
 
 body.dark {
@@ -43,6 +47,7 @@ body.dark {
     --text-3: #ffffff;
     --field: #cfcfcf;
     --highlight: #ff03a7;
+    --placeholder: #000000;
 }
 
 /* =============
@@ -66,7 +71,7 @@ body {
 }
 
 /* standart mässig hat es immer ein margin*/
-h1, h2, h3, p, ul {
+h1, h2, h3, p, ul, dl, dd {
     margin: 0 ;
 }
 
@@ -110,9 +115,36 @@ h2 {
     line-height: 27px;
 }
 
+/* Diese Texte erscheinen in Grossbuchstaben.
+   Im HTML stehen sie normal geschrieben, damit Screenreader
+   sie als Wörter vorlesen und nicht Buchstabe für Buchstabe. */
+h1, h2,
+.nav-left a, .nav-right a, .theme-button,
+.nav-mobile a,
+.button,
+.cta .subtitle,
+.infobox-name, .infobox-text strong,
+.highlight,
+.stat-label, .stat-value,
+.favorite-label, .favorite-value,
+.field label,
+.field input::placeholder, .field textarea::placeholder,
+.footer p {
+    text-transform: uppercase;
+}
+
+/* Ausnahme: «Verantwortliche Instanz» im Impressum bleibt normal */
+.legal h2 {
+    text-transform: none;
+}
+
 .photo {
     width: 100%;
-    border-radius: 20px;
+    border-radius: var(--radius);
+}
+
+address {
+    font-style: normal;
 }
 
 /* =============
@@ -131,7 +163,7 @@ h2 {
     min-height: 52px;
     margin: 20px 16px 0;
     padding: 0 22px 0 20px;
-    border-radius: 50px;
+    border-radius: var(--radius);
     background-color: var(--bg-2);
     color: var(--text-1);
     transition: background-color 0.3s ease-out, color 0.3s ease-out;
@@ -212,9 +244,6 @@ body.dark .icon-burger, body.dark .icon-close {
     padding-bottom: 28px;
 }
 
-.header.open {
-    border-radius: 30px;
-}
 /*ausnahme: der header hat open, dann ist menü offen*/
 .header.open .nav-mobile {
     display: block;
@@ -236,7 +265,7 @@ body.dark .icon-burger, body.dark .icon-close {
 .nav-mobile li {
     margin-top: 17px;
     padding-bottom: 6px;
-    border-bottom: 1px solid var(--text-1);
+    border-bottom: var(--line) solid var(--text-1);
 }
 
 .nav-mobile li:first-child {
@@ -259,7 +288,7 @@ body.dark .icon-burger, body.dark .icon-close {
 .nav-mobile a {
     display: inline-block;
     line-height: 42px;
-    border-bottom: 3px solid transparent;
+    border-bottom: var(--line) solid transparent;
 }
 
 .nav-mobile a.active {
@@ -348,7 +377,7 @@ links und rechts auto = zentriert - damit zentriert braucht es eine feste breite
     position: absolute;
     width: 22px;
     height: 22px;
-    border: 2px solid #000000;
+    border: var(--line) solid #000000;
     border-radius: 50%;
     background-color: #fe4edf;
     color: #000000;
@@ -359,8 +388,10 @@ links und rechts auto = zentriert - damit zentriert braucht es eine feste breite
     text-decoration: none;
 }
 
-.number:hover{
-    background-color: var(--accent-2);
+@media (hover: hover) {
+    .number:hover {
+        background-color: var(--accent-2);
+    }
 }
 
 .number:active{
@@ -413,8 +444,8 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
     height: 71px;
     padding: 0;
     overflow: hidden;
-    border: 1px solid transparent;
-    border-radius: 20px;
+    border: var(--line) solid transparent;
+    border-radius: var(--radius);
     background-color: var(--primary);
     color: #000000;
     font: inherit;
@@ -423,8 +454,10 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
     transition: width 0.3s ease-out, height 0.3s ease-out;
 }
 
-.infobox:hover {
-    background-color: var(--accent-2);
+@media (hover: hover) {
+    .infobox:hover {
+        background-color: var(--accent-2);
+    }
 }
 
 .infobox-number, .infobox-name, .infobox-text, .infobox-plus {
@@ -524,7 +557,7 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
 .funfacts{
     margin-top: 44px;
     padding: 17px 16px 16px;
-    border-radius: 20px;
+    border-radius: var(--radius);
     background-color: var(--bg-2);
     color: var(--text-1);
     transition: background-color 0.3s ease-out, color 0.3s ease-out;
@@ -545,7 +578,7 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
 /*farbe mit transparenz, deswegen 0.3*/
 .funfact {
     padding: 11px 18px 25px;
-    border-radius: 20px;
+    border-radius: var(--radius);
     background-color: rgba(102, 146, 112, 0.3);
 }
 
@@ -562,7 +595,7 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
 }
 
 /*call to action unten*/
-.cta-column {
+.cta-list {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -596,7 +629,7 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
 .my-racket {
     margin-top: 51px;
     padding: 17px 16px 16px;
-    border-radius: 20px;
+    border-radius: var(--radius);
     background-color: var(--bg-2);
     color: var(--text-1);
     transition: background-color 0.3s ease-out, color 0.3s ease-out;
@@ -622,7 +655,7 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
 .stat {
     height: 77px;
     padding: 13px 20px 0;
-    border-radius: 20px;
+    border-radius: var(--radius);
     background-color: rgba(102, 146, 112, 0.3);
 
 }
@@ -664,7 +697,7 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
 .favorite {
     height: 91px;
     padding: 14px 22px 0;
-    border-radius: 20px;
+    border-radius: var(--radius);
     background-color: #fe4edf;
     color: #000000;
     box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
@@ -725,7 +758,7 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
     width: 100%;
     height: 52px;
     padding: 0 20px;
-    border: 2px solid transparent;
+    border: var(--line) solid transparent;
     border-radius: 50px;
     background-color: var(--field) ;
     color: #000000;
@@ -736,12 +769,11 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
 .field textarea {
     height: 170px;
     padding-top: 15px;
-    border-radius: 20px;
     resize: none;
 }
 
 .field input::placeholder, .field textarea::placeholder {
-    color: var(--text-2);
+    color: var(--placeholder);
 }
 
 /* Klick ins Feld > pinker Rahmen */
@@ -761,7 +793,7 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
     margin-top: 0;
 }
 
-.legal h2 + p, .legal h3 {
+.legal h2 + p, .legal + address{
     margin-top: 27px;
 }
 
@@ -778,7 +810,7 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
     justify-content: space-between;
     margin: 0 16px;
     padding: 9px 13px 12px;
-    border-top: 2px solid var(--text-3);
+    border-top: var(--line) solid var(--text-3);
     font-size: 12px;
 }
 
@@ -790,7 +822,9 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
 
     /*Grundlagen*/
     body {
-        max-width: 1512px;
+        --radius: 50px;
+        zoom: 0.9;
+        max-width: 1680px;
         padding-bottom: 16px;
         font-weight: 500;
         font-size: 20px;
@@ -816,10 +850,6 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
     .subtitle {
         font-size: 40px;
         line-height: 50px;
-    }
-
-    .photo {
-        border-radius: 50px;
     }
 
     /*Header: Links links, Logo in der mitte, links rechts*/
@@ -878,7 +908,7 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
     .nav-left a.active, .nav-right a.active {
         text-decoration: underline;
         text-decoration-color: var(--highlight);
-        text-decoration-thickness: 2px;
+        text-decoration-thickness: var(--line);
         text-underline-offset: 2px;
     }
 
@@ -909,7 +939,410 @@ Offen (klasse: open): die box wird grösser, der text mit titel erscheint*/
     }
 
     .cta .subtitle {
+       font-size: 30px;
         line-height: 27px;
     }
 
+    /* --- Home --- */
+    .page-home main {
+        padding-bottom: 155px;
+    }
+
+    .hero-text {
+        max-width: 1040px;
+        margin-top: 10px;
+    }
+
+    /* Die Fläche mit Schläger, Linien und Infoboxen */
+    .racket {
+        position: relative;
+        width: 1414px;
+        height: 1877px;
+        margin: 108px 0 0 calc(50% - 707px);
+    }
+
+    .picture {
+        position: absolute;
+        left: 373px;
+        top: 147px;
+        width: 565px;
+        margin: 0;
+    }
+
+    .balls {
+        width: 335px;
+        margin: 0 0 0 63px;
+    }
+
+    /* Auf dem Desktop sind die Nummern kleine Punkte ohne Zahl */
+    .number {
+        z-index: 2;
+        width: 14px;
+        height: 14px;
+        font-size: 0;
+    }
+
+    .number-1 { left: 197px; top: 38px; }
+    .number-2 { left: 294px; top: 111px; }
+    .number-3 { left: 224px; top: 710px; }
+    .number-4 { left: 366px; top: 654px; }
+    .number-5 { left: 283px; top: 1186px; }
+    .number-6 { left: 293px; top: 1367px; }
+
+    .lines {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 1;
+        display: block;
+        width: 1414px;
+        height: 1874px;
+    }
+
+    /* Im Dark Mode werden die schwarzen Linien weiss */
+    body.dark .lines {
+        filter: invert(1);
+    }
+
+    /* --- Infoboxen --- */
+    .infoboxes {
+        margin-top: 0;
+    }
+
+    .infobox {
+        position: absolute;
+        z-index: 3;
+        width: 344px;
+        height: 167px;
+        margin: 0;
+        border: none;
+        transition-duration: 0.5s;
+    }
+
+    .infobox-number, .infobox-name, .infobox-text, .infobox-plus {
+        transition-duration: 0.5s;
+    }
+
+    /* Position jeder Box (Bezugspunkt: .racket) */
+    .infobox-frame   { left: 21px;  top: 0; }
+    .infobox-strings { left: 896px; top: 55px; }
+    .infobox-throat  { left: 0;     top: 703px; }
+    .infobox-sizing  { left: 882px; top: 815px; }
+    .infobox-handle  { left: 69px;  top: 1163px; }
+    .infobox-balls   { left: 785px; top: 1347px; }
+
+    /* Inhalt der Box (Bezugspunkt: die Box selbst) */
+    .infobox-number {
+        left: 39px;
+        top: 20px;
+        font-size: 40px;
+    }
+
+    .infobox-name {
+        left: 39px;
+        top: 97px;
+        font-size: 60px;
+        line-height: 50px;
+    }
+
+    .infobox-plus {
+        left: 264px;
+        top: 63px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .infobox-plus::before, .infobox-plus::after {
+        width: 18px;
+    }
+
+    .infobox-text {
+        left: 29px;
+        right: auto;
+        top: 18px;
+        width: 460px;
+    }
+
+    .infobox-text strong {
+        font-family: "Futura Bold", "Jost", sans-serif;
+    }
+
+    /* Offene Infoboxen */
+    .infobox.open {
+        z-index: 4;
+        width: 518px;
+    }
+
+    .infobox.open .infobox-plus {
+        top: 63px;
+        width: 40px;
+        height: 40px;
+        opacity: 0;
+    }
+
+    .infobox-frame.open { height: 308px; }
+    .infobox-strings.open { height: 265px; }
+    .infobox-throat.open { height: 285px; }
+    .infobox-sizing.open, .infobox-handle.open { height: 284px; }
+
+    .infobox-balls.open {
+        width: 535px;
+        height: 284px;
+    }
+
+    .infobox-balls .infobox-text {
+        width: 474px;
+    }
+
+    /* --- Funfacts --- */
+    .funfacts {
+        margin-top: 0;
+        padding: 43px 22px 58px 21px;
+        filter: drop-shadow(7px 7px 2px rgba(0, 0, 0, 0.35));
+        transition-duration: 0.5s;
+    }
+
+    .funfacts h2 {
+        padding-left: 34px;
+    }
+
+    .funfact-list {
+        flex-direction: row;
+        gap: 34px;
+        margin-top: 57px;
+    }
+
+    .funfact {
+        flex: 1;
+        height: 371px;
+        padding: 37px 31px 0;
+    }
+
+    .funfact-number {
+        padding-left: 17px;
+        font-size: 60px;
+        line-height: 50px;
+    }
+
+    .funfact h3 {
+        margin-top: 37px;
+        font-size: 20px;
+    }
+
+    .funfact p:last-child {
+        max-width: 350px;
+    }
+
+    .cta-list {
+        flex-direction: row;
+        justify-content: center;
+        gap: 277px;
+        margin-top: 110px;
+    }
+
+    .cta-list .cta {
+        width: 445px;
+    }
+
+    /* --- About Me --- */
+    .page-about main {
+        padding-bottom: 154px;
+    }
+
+    .intro {
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+        margin-top: 14px;
+    }
+
+    .intro-photo {
+        width: 49.3%;
+    }
+
+    .intro-text {
+        width: 40.1%;
+        margin-top: 167px;
+    }
+
+    .intro-text p {
+        margin-top: 40px;
+    }
+
+    .highlight {
+        font-size: 40px;
+        line-height: 54px;
+    }
+
+    .my-racket {
+        margin-top: 100px;
+        padding: 37px 40px 18px;
+        filter: drop-shadow(7px 7px 2px rgba(0, 0, 0, 0.35));
+        transition-duration: 0.5s;
+    }
+
+    .my-racket h2, .my-racket > p {
+        padding-left: 0;
+    }
+
+    .my-racket > p {
+        margin-top: 40px;
+    }
+
+    .stat-list {
+        flex-direction: row;
+        justify-content: space-between;
+        margin-top: 15px;
+    }
+
+    .stat {
+        width: 350px;
+        height: 170px;
+        padding: 44px 20px 0 32px;
+    }
+
+    .stat-value, .favorite-value {
+        margin-top: 27px;
+        font-size: 60px;
+        line-height: 50px;
+    }
+
+    .court {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 100px;
+    }
+
+    .court-text {
+        width: 41.5%;
+        padding-left: 2px;
+    }
+
+    .court-text p {
+        margin-top: 50px;
+    }
+
+    .court-photo {
+        width: 43.8%;
+        margin-top: 0;
+    }
+
+    .favorite-list {
+        flex-direction: row;
+        gap: 99px;
+        margin-top: 100px;
+    }
+
+    .favorite {
+        flex: 1;
+        height: 172px;
+        padding: 35px 28px 0;
+    }
+
+    .cta-about {
+        gap: 42px;
+        margin-top: 100px;
+    }
+
+    .cta-about .subtitle, .page-contact .subtitle {
+        max-width: none;
+    }
+
+    /* --- Contact --- */
+    .page-contact main {
+        padding-bottom: 154px;
+    }
+
+    .contact {
+        display: flex;
+        gap: 39px;
+        margin-top: 14px;
+    }
+
+    .contact-photo {
+        width: 21.2%;
+        height: 652px;
+        opacity: 0.8;
+    }
+
+    .contact-form {
+        flex: 1;
+        margin-top: 0;
+    }
+
+    /* Name und E-Mail nebeneinander */
+    .field-row {
+        display: flex;
+        gap: 40px;
+    }
+
+    .field-row .field {
+        flex: 1;
+        margin-top: 0;
+    }
+
+    .field label {
+        margin-bottom: 8px;
+        padding-left: 0;
+    }
+
+    .field input, .field textarea {
+        height: 77px;
+        padding: 0 27px;
+    }
+
+    .field textarea {
+        height: 367px;
+        padding-top: 26px;
+    }
+
+    .send-button {
+        margin-top: 29px;
+    }
+
+    /* --- Impressum --- */
+    .page-impressum main {
+        padding-bottom: 154px;
+    }
+
+    .legal {
+        max-width: 857px;
+        margin-top: 15px;
+    }
+
+    .legal .subtitle {
+        line-height: 27px;
+    }
+
+    .legal h3 {
+        font-size: 20px;
+    }
+
+    /* --- Footer --- */
+    .footer {
+        margin: 0 40px;
+        padding: 22px 29px 6px;
+        font-size: 20px;
+    }
 }
+
+/* =========================================================
+   12 SCHLÄGER AUF KLEINEN DESKTOP-BILDSCHIRMEN
+   Die Fläche ist 1414 px breit. Ist der Bildschirm schmaler,
+   wird sie verkleinert, damit nichts abgeschnitten wird.
+   ========================================================= */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .racket {
+        zoom: 0.7;
+        margin: 108px auto 0;
+    }
+}
+
+@media (min-width: 1280px) and (max-width: 1379px) {
+    .racket {
+        zoom: 0.9;
+        margin: 108px auto 0;
+    }
+}
+

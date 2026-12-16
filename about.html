@@ -14,15 +14,15 @@
 
 <body class="page-about">
 
-<!-- Desktop Header -->
+<!-- Header -->
 <header class="header">
 
     <nav class="nav-left">
-        <a href="index.html">HOME</a>
-        <button class="theme-button">
+        <a href="index.html" lang="en">Home</a>
+        <button class="theme-button" lang="en">
             <img class="icon-theme icon-light" src="img/icon-theme-lime.svg" alt="" width="22" height="22">
             <img class="icon-theme icon-dark" src="img/icon-theme-pink.svg" alt="" width="22" height="22">
-            FARBMODUS
+            Theme
         </button>
     </nav>
 
@@ -32,8 +32,8 @@
     </a>
 
     <nav class="nav-right">
-        <a href="about.html" class="active" >ABOUT ME</a>
-        <a href="contact.html">CONTACT</a>
+        <a href="about.html" class="active" lang="en">About Me</a>
+        <a href="contact.html" lang="en">Contact</a>
     </nav>
 
     <!-- Mobile Farbmodus und BurgerIcon -->
@@ -41,7 +41,7 @@
         <img class="icon-theme icon-light" src="img/icon-theme-lime.svg" alt="" width="22" height="22">
         <img class="icon-theme icon-dark" src="img/icon-theme-pink.svg" alt="" width="22" height="22">
     </button>
-    <button class="menu-button" aria-label="Menü öffnen">
+    <button class="menu-button" aria-label="Menü" aria-expanded="false">
         <img class="icon-burger" src="img/icon-burger.svg" alt="" width="24" height="18">
         <img class="icon-close" src="img/icon-close.svg" alt="" width="18" height="18">
     </button>
@@ -49,12 +49,12 @@
     <!-- geöffnetes Mobile Menu -->
     <nav class="nav-mobile">
         <ul>
-            <li><a href="index.html">HOME</a></li>
-            <li><a href="about.html" class="active" >ABOUT ME</a></li>
-            <li><a href="contact.html">CONTACT</a></li>
+            <li><a href="index.html" lang="en">Home</a></li>
+            <li><a href="about.html" class="active" lang="en">About Me</a></li>
+            <li><a href="contact.html" lang="en">Contact</a></li>
             <li>
-                <button class="theme-button">
-                    FARBMODUS
+                <button class="theme-button" lang="en">
+                    Theme
                     <img class="icon-theme icon-light" src="img/icon-theme-lime.svg" alt="" width="22" height="22">
                     <img class="icon-theme icon-dark" src="img/icon-theme-pink.svg" alt="" width="22" height="22">
                 </button>
@@ -65,70 +65,70 @@
 
 <main>
     <section class="hero">
-        <h1>ABOUT ME</h1>
+        <h1 lang="en">About Me</h1>
         <p class="subtitle">Die Person hinter dem Racket.</p>
     </section>
 
     <section class="intro">
         <img class="photo intro-photo" src="img/about-portrait.png" alt="Siri auf einem gepflasterten Vorplatz, im Hintergrund Pinien und das Meer" width="696" height="790">
         <div class="intro-text">
-            <h2>HI, ICH BIN SIRI.</h2>
+            <h2>Ich bin Siri.</h2>
             <p>Mit 10 Jahren habe ich angefangen, Tennis zu spielen. Mit 14 habe ich mich entschieden, in den Interclub einzusteigen und aktiv Matches zu spielen.</p>
-            <p class="highlight">VON DER U15 B-LIGA BIS IN DIE 2. LIGA DER DAMEN</p>
+            <p class="highlight">Von der U15 B-Liga bis in die 2. Liga der Damen.</p>
             <p>Bis Anfang dieses Jahres konnte ich meinem Hobby zwei- bis dreimal die Woche nachgehen. Wegen des Studiums musste ich das aufgeben. Diese Website hält fest, was ich am Tennis liebe.</p>
         </div>
     </section>
 
     <section class="my-racket">
-        <h2>MEIN RACKET</h2>
+        <h2>Mein Racket</h2>
         <p>Ich spiele einen Head-Schläger. Für mich ist er perfekt, weil er leicht ist und mich meine Schläge mit Perfektion ausführen lässt. Als Linkshänderin werden meine Schläge dadurch unschlagbar. Er unterstützt mich beim Spielen, statt mich zu bremsen.</p>
-        <div class="stat-list">
+        <dl class="stat-list">
             <div class="stat">
-                <p class="stat-label">MODELL</p>
-                <p class="stat-value">INSTINCT</p>
+                <dt class="stat-label">Modell</dt>
+                <dd class="stat-value">Instinct</dd>
             </div>
             <div class="stat">
-                <p class="stat-label">GEWICHT</p>
-                <p class="stat-value">300 G</p>
+                <dt class="stat-label">Gewicht</dt>
+                <dd class="stat-value">300 g</dd>
             </div>
             <div class="stat">
-                <p class="stat-label">RAHMENGRÖSSE</p>
-                <p class="stat-value">645 CM²</p>
+                <dt class="stat-label">Rahmengrösse</dt>
+                <dd class="stat-value">645 cm²</dd>
             </div>
-        </div>
+        </dl>
     </section>
 
     <section class="court">
         <div class="court-text">
-            <h2>AUF DEM PLATZ</h2>
+            <h2>Auf dem Platz</h2>
             <p>Egal, wie viele Jahre schon vergangen sind: Sobald ich den Platz betrete, ist sie wieder da – diese kleine, vertraute Nervosität. Das Herz schlägt einen Takt schneller, der Adrenalinspiegel steigt. Für mich ist das kein Zeichen von Unsicherheit, sondern der Beweis, dass die Leidenschaft für das Spiel niemals verblasst.</p>
         </div>
         <img class="photo court-photo" src="img/about-court.png" alt="Siri beim Doppel auf einem Sandplatz, kurz vor dem Schlag" width="618" height="562">
     </section>
 
-    <div class="favorite-list">
+    <dl class="favorite-list">
         <div class="favorite">
-            <p class="favorite-label">LIEBLINGSSCHLAG</p>
-            <p class="favorite-value">BACKHAND</p>
+            <dt class="favorite-label">Lieblingsschlag</dt>
+            <dd class="favorite-value" lang="en">Backhand</dd>
         </div>
         <div class="favorite">
-            <p class="favorite-label">LIEBLINGSBELAG</p>
-            <p class="favorite-value">SAND</p>
+            <dt class="favorite-label">Lieblingsbelag</dt>
+            <dd class="favorite-value">Sand</dd>
         </div>
         <div class="favorite">
-            <p class="favorite-label">LIEBLINGSTURNIER</p>
-            <p class="favorite-value">WIMBLEDON</p>
+            <dt class="favorite-label">Lieblingsturnier</dt>
+            <dd class="favorite-value">Wimbledon</dd>
         </div>
-    </div>
+    </dl>
 
     <div class="cta cta-about">
-        <p class="subtitle">LUST AUF EIN MATCH ODER EINE FRAGE?</p>
-        <a class="button" href="contact.html">CONTACT ME</a>
+        <p class="subtitle">Lust auf ein Match oder eine Frage?</p>
+        <a class="button" href="contact.html" lang="en">Contact Me</a>
     </div>
 </main>
 
 <footer class="footer">
-    <p>© 2026 HOW ABOUT TENNIS - IM1</p>
+    <p lang="en">© 2026 How About Tennis - IM1</p>
     <a href="impressum.html">Impressum</a>
 </footer>
 

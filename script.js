@@ -36,6 +36,7 @@ const menuButton = document.querySelector(".menu-button");
 
 menuButton.addEventListener("click", function () {
     header.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", header.classList.contains("open"));
 });
 
 // 3. Infoboxen
@@ -44,6 +45,7 @@ const infoboxes = document.querySelectorAll(".infobox");
 infoboxes.forEach(function (infobox) {
     infobox.addEventListener("click", function () {
         infobox.classList.toggle("open");
+        infobox.setAttribute("aria-expanded", infobox.classList.contains("open"));
     });
 });
 
@@ -53,8 +55,7 @@ infoboxes.forEach(function (infobox) {
 const numbers = document.querySelectorAll(".number");
 
 numbers.forEach(function (number){
-    number.addEventListener("click" +
-        "", function (event) {
+    number.addEventListener("click", function (event) {
         //den normalen sprung des links verhindern
         event.preventDefault();
 
@@ -63,6 +64,7 @@ numbers.forEach(function (number){
 
         // die infobox öffnen
         box.classList.add("open");
+        box.setAttribute("aria-expanded", "true");
 
         //warten bis die box aufgegangen ist 0.3s
         //dann weich in die mitte des bildschirms scrollen
